@@ -1,0 +1,109 @@
+{
+    "id": "twitter",
+    "type": "theme",
+    "name": "Twitter",
+    "version": "1.1.91",
+    "description": "X.com-inspired three-column theme with a compose dialog, threaded replies that fold long answer lists, an inline reply box, growing composers, feed images, a lightbox and a language switch.",
+    "author": "guaiwu.net",
+    "requires": {
+        "flatbb": "0.2.4"
+    },
+    "tokens": {
+        "all": {
+            "--radius": "16px",
+            "--radius-sm": "12px",
+            "--radius-pill": "9999px",
+            "--font-size-md": "15px",
+            "--line-height": "1.5",
+            "--heading-weight": "700",
+            "--card-shadow": "none",
+            "--btn-radius": "var(--radius-pill)",
+            "--btn-weight": "700",
+            "--btn-pad": "8px 16px",
+            "--side-link-radius": "var(--radius-pill)",
+            "--side-link-active-bg": "var(--panel-2)",
+            "--side-link-active-text": "var(--text)",
+            "--avatar-radius": "50%",
+            "--row-pad": "12px 16px",
+            "--container": "1255px",
+            "--left-w": "275px",
+            "--right-w": "350px",
+            "--font-size-xs": "13px",
+            "--font-size-sm": "14px",
+            "--twitter-lane-1": "#9C36B5",
+            "--twitter-lane-2": "#9C36B5",
+            "--twitter-lane-3": "#9C36B5"
+        },
+        "light": {
+            "--bg": "#ffffff",
+            "--panel": "#ffffff",
+            "--panel-2": "#f7f9f9",
+            "--line": "#eff3f4",
+            "--line-soft": "#eff3f4",
+            "--text": "#0f1419",
+            "--text-muted": "#536471",
+            "--text-subtle": "#8899a6"
+        },
+        "dark": {
+            "--bg": "#000000",
+            "--panel": "#16181c",
+            "--panel-2": "#1d1f23",
+            "--line": "#2f3336",
+            "--line-soft": "#2f3336",
+            "--text": "#e7e9ea",
+            "--text-muted": "#71767b",
+            "--text-subtle": "#536471"
+        }
+    },
+    "settings": {
+        "accent": {
+            "type": "color",
+            "label": "Accent colour",
+            "default": "#0f1419",
+            "token": "--brand"
+        },
+        "feed_width": {
+            "type": "number",
+            "label": "Feed max width (px)",
+            "default": 600,
+            "min": 480,
+            "max": 760,
+            "unit": "px",
+            "token": "--twitter-feed"
+        },
+        "flat": {
+            "type": "checkbox",
+            "label": "Flat cards (no border)",
+            "default": 0,
+            "token": "--card-line",
+            "values": {
+                "1": "transparent",
+                "0": "var(--line)"
+            }
+        }
+    },
+    "assets": {
+        "css": [
+            "assets/theme.css"
+        ],
+        "js": [
+            "assets/theme.js"
+        ]
+    },
+    "hooks": {
+        "page.options": "twitter_page_options",
+        "region.main.before": "twitter_category_back",
+        "region.body.end": "twitter_compose_modal",
+        "topic_list.rows": "twitter_topic_list_rows",
+        "api.twitter_excerpt": "twitter_excerpt_api",
+        "upload.after_save": "twitter_upload_thumb",
+        "region.composer.toolbar": "twitter_composer_toolbar",
+        "editor.options": "twitter_editor_options",
+        "user.settings_tab": "twitter_settings_field",
+        "user.prefs_save": "twitter_prefs_save",
+        "topic.posts": "twitter_posts_lanes"
+    },
+    "routes": [],
+    "admin_pages": [],
+    "cron": []
+}
